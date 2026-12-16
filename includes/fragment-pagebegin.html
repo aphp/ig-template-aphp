@@ -2,6 +2,7 @@
 <!DOCTYPE HTML>
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
+    <meta http-equiv="Content-Security-Policy" content="{{site.data.fhir.csp}}"/>
     {% if site.data.features.matomo.tag %}
       {{ site.data.features.matomo.tag }}
     {% endif %}
@@ -39,7 +40,7 @@
     <link rel="apple-touch-icon-precomposed" href="{{site.data.info.assets}}assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="{{site.data.info.assets}}assets/ico/favicon.png"/>
 </head>
-<body onload="document.body.style.opacity='1'">
+<body>
 {% assign label = {{site.data.pages[page.path].label}} | split: '.0' %}
 <script type="text/javascript" src="{{site.data.info.assets}}assets/js/prism.js"></script>
 <script type="text/javascript" src="{{site.data.info.assets}}assets/js/prism-lang-fml.min.js"></script>
