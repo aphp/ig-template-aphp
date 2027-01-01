@@ -7,3 +7,7 @@ Template used for APHP-defined FHIR implementation guides (based on
 hl7.fhir.template).
 
 The template uses the AP-HP logo and the colors of its graphic charter.
+
+## License
+
+CC0-1.0 — see [LICENSE](LICENSE). Developed by David Ouagne.
