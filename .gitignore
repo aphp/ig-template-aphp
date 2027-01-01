@@ -3,3 +3,6 @@
 .idea/
 .index.db
 .index.json
+
+# Python bytecode
+__pycache__/
