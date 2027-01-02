@@ -58,7 +58,27 @@
     content.className = 'zoom-content';
     content.appendChild(diagram);
     container.appendChild(content);
+    // mermaid-init.js may replace the iframe to fix its links
+    new MutationObserver(function () { sizeMermaid(container, diagram); }).observe(diagram, { childList: true, subtree: true });
     return { container: container, content: content };
+  }
+
+  // Mermaid gives its iframe the height of the diagram but the width of the page, which cuts
+  // a wide diagram. Give it the size of the diagram: the zoom then scales it down to fit.
+  function sizeMermaid(container, diagram) {
+    const prefix = 'base64,';
+    const frame = diagram.querySelector('iframe[src^="data:text/html"]');
+    const start = frame ? frame.src.indexOf(prefix) : -1;
+    if (start < 0) return;
+    const viewBox = /viewBox="([^"]+)"/.exec(atob(frame.src.substring(start + prefix.length)));
+    const size = viewBox ? viewBox[1].trim().split(/[\s,]+/).map(Number) : [];
+    if (!(size[2] > 0 && size[3] > 0)) return;
+    const width = Math.ceil(size[2]);
+    const height = Math.ceil(size[3]);
+    frame.style.width = width + 'px';
+    frame.style.height = height + 'px';
+    container.style.aspectRatio = width + ' / ' + height;
+    container.style.maxHeight = height + 'px';
   }
 
   function enableZoom(item) {
@@ -66,7 +86,7 @@
     const content = item.content;
     const labels = (document.documentElement.lang || '').toLowerCase().indexOf('fr') === 0 ? LABELS.fr : LABELS.en;
     const selection = d3.select(container);
-    // Scale that shows the whole diagram: 1 in the page, less in full screen if it is tall
+    // Scale that shows the whole diagram: 1, or less if it is larger than its container
     let fit = 1;
 
     const zoom = d3.zoom()
@@ -155,7 +175,7 @@
       const height = content.offsetHeight;
       if (!width || !height) return; // hidden tab
       const zoomed = isZoomed();
-      fit = Math.min(1, container.clientHeight / height);
+      fit = Math.min(1, container.clientWidth / width, container.clientHeight / height);
       zoom.scaleExtent([fit, MAX_SCALE]).translateExtent([[0, 0], [width, height]]);
       // Also brings the diagram back inside its new limits, centred when it is smaller
       zoom.scaleTo(selection, zoomed ? Math.max(scale(), fit) : fit);

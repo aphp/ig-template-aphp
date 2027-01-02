@@ -105,6 +105,14 @@ h6 {
   min-height: 40px;
 }
 
+.zoom-mermaid > .zoom-content {
+  width: max-content;
+}
+
+.zoom-mermaid iframe {
+  display: block;
+}
+
 .zoom-controls {
   position: absolute;
   top: 4px;
