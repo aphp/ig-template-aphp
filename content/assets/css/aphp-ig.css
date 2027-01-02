@@ -45,23 +45,106 @@ h6 {
   font-size: 13px;
 }
 
+/* Zoomable diagrams: see assets/js/d3-init.js
+   The height follows the diagram. !important: older guides set one in the style attribute */
 .viewer-container {
   width: 100%;
-  overflow: hidden;
-  position: relative;
+  height: auto !important;
 }
 
 .svg-container {
+  position: relative;
   width: 100%;
-  height: 100%;
+  height: auto !important;
+  overflow: hidden;
   cursor: grab;
-  position: absolute;
-  top: 0;
-  left: 0;
+  touch-action: pan-x pan-y;
+}
+
+.svg-container.zoomed {
+  touch-action: none;
 }
 
 .svg-container.grabbing {
   cursor: grabbing;
+}
+
+.svg-container:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: -2px;
+}
+
+.svg-container:fullscreen {
+  background-color: rgb(255, 255, 255);
+}
+
+.zoom-content {
+  transform-origin: 0 0;
+}
+
+/* !important: PlantUML writes the size in the style attribute */
+.zoom-content > svg,
+.zoom-content > img {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+.svg-container:fullscreen > .zoom-content > svg,
+.svg-container:fullscreen > .zoom-content > img {
+  margin: 0 auto;
+}
+
+/* Mermaid draws in an iframe, which keeps the mouse: once zoomed, the drag goes to the diagram */
+.zoom-mermaid.zoomed iframe,
+.zoom-mermaid.grabbing iframe {
+  pointer-events: none;
+}
+
+.zoom-mermaid {
+  min-height: 40px;
+}
+
+.zoom-controls {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 2px;
+  opacity: 0.6;
+}
+
+.svg-container:hover > .zoom-controls,
+.svg-container:focus-within > .zoom-controls {
+  opacity: 1;
+}
+
+.zoom-controls button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid rgb(208, 215, 216);
+  border-radius: 4px;
+  background-color: rgb(255, 255, 255);
+  color: rgb(21, 61, 138);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zoom-controls button[aria-disabled="true"] {
+  color: rgb(150, 150, 150);
+  cursor: default;
+}
+
+@media print {
+  .zoom-controls {
+    display: none;
+  }
+
+  .zoom-content {
+    transform: none !important;
+  }
 }
 
 .ig-figure {
